@@ -18,5 +18,7 @@
   "screenshots": 3,
   "university_requirements": 18,
   "docx_updated": false,
-  "render_configuration_changed": false
+  "render_configuration_changed": false,
+  "verified_tree_commit": "5a036ac0ca8b419585b20c1cc7ef5b03ff19b694",
+  "source_archive_sha256": "1c8ce0ac2f9b817957b75051e1524120edceb4945e4e26301d62122f2e07f6b9"
 }
