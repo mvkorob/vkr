@@ -22,7 +22,7 @@
 
 - [x] Версия пакета: `2.0.0`.
 - [x] Роли и ограничения доступа проверены автоматизированными и HTTP-сценариями.
-- [x] 71 тест приложения пройден; состав описан в [verification.md](verification.md).
+- [x] 76 тестов приложения пройдены; состав описан в [verification.md](verification.md).
 - [x] 10 проверок предметных функций пройдены; [результат](verification_offline.txt).
 - [x] 14 сценариев через запущенный Gunicorn пройдены; [данные](acceptance/functional_results.json).
 - [x] CSV/XLSX сверены с базой и между собой; [протокол](acceptance/export_protocol.md).

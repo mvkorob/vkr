@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-29",
+  "pytest": {
+    "passed": 76,
+    "failed": 0
+  },
+  "ruff": "passed",
+  "logical_units": {
+    "Python": 938,
+    "SQL": 21,
+    "CSS": 1031,
+    "HTML/Jinja2": 975
+  },
+  "logical_units_total": 2965,
+  "method_tests": 4,
+  "empty_export_test": "tests/test_requirements.py::test_empty_search_exports_only_headers",
+  "ticket_number": "З-000502",
+  "screenshots": 3,
+  "university_requirements": 18,
+  "docx_updated": false,
+  "render_configuration_changed": false
+}

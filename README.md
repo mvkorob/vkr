@@ -119,7 +119,7 @@ python run.py serve --db instance/demo.sqlite3
 
 ## Проверки
 
-В проекте **71 автоматизированный тест**. Тесты работают с временными базами.
+В проекте **76 автоматизированных тестов**. Тесты работают с временными базами.
 GitHub Actions запускает проверки на Windows и Ubuntu с Python 3.10, 3.12 и 3.13.
 
 Ubuntu:
@@ -167,6 +167,9 @@ vendor/                   PySocks для установки через SOCKS-п�
 в [vendor/PySocks-LICENSE.txt](vendor/PySocks-LICENSE.txt).
 
 ## Документация
+
+- [Материалы для доработки отчёта по замечаниям преподавателя](docs/report_materials/README.md)
+- [Логические строки: методика и расчёт](docs/logical_loc.md)
 
 - [Итоговый комплект для сдачи](docs/acceptance/final_handout.md)
 - [Финальные проверки версии 2.0.0](docs/acceptance/release_readiness.md)
