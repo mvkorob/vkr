@@ -1,0 +1,47 @@
+{
+  "source_commit": "ca4ee02bef58e84cfbc6bac701af439c7d469988",
+  "date": "2026-11-29",
+  "method": "Real Flask server on temporary demo database; login through HTTP form; Chrome CDP screenshot without image editing",
+  "browser": "Google Chrome 153.0.8010.52",
+  "ticket_id": 502,
+  "ticket_number": "З-000502",
+  "history": [
+    "new",
+    "in_progress",
+    "resolved",
+    "closed"
+  ],
+  "source_database_unchanged": true,
+  "screenshots": [
+    {
+      "file": "01-created.png",
+      "ticket_number": "З-000502",
+      "status": "Новая",
+      "sha256": "c3ddcabb7aad82ddf160b4f5fe4302116c58c27bbb31e5cb19e35fe44188e0c1",
+      "pixels": {
+        "width": 1425,
+        "height": 1627
+      }
+    },
+    {
+      "file": "02-assigned.png",
+      "ticket_number": "З-000502",
+      "status": "В работе",
+      "sha256": "433f235ffffcb2442753c9a6f8a51901db7fce798ac5e4881a7cbdeb763fa25b",
+      "pixels": {
+        "width": 1425,
+        "height": 1716
+      }
+    },
+    {
+      "file": "03-closed.png",
+      "ticket_number": "З-000502",
+      "status": "Закрыта",
+      "sha256": "deee582bac448883d795deeb2199ce069868dcd291cd1a9d2801afe4c4bd721d",
+      "pixels": {
+        "width": 1425,
+        "height": 1963
+      }
+    }
+  ]
+}
