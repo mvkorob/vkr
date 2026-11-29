@@ -122,3 +122,38 @@ def test_new_database_has_used_entities(db_path):
         "application_settings",
     ):
         assert name in tables
+
+
+def test_empty_search_exports_only_headers(client, db_path):
+    with connect(db_path) as db:
+        db.execute(
+            "INSERT INTO tickets(title,description,category,priority,author_id) "
+            "VALUES(?,?,?,?,?)",
+            (
+                "Проверка экспорта", "Существующая заявка для проверки фильтра",
+                "access", "normal", 3,
+            ),
+        )
+        db.commit()
+    login(client, "operator", "OperatorTest123!")
+    query = {"q": "no-matching-ticket-20261129"}
+    csv_response = client.get("/export.csv", query_string=query)
+    xlsx_response = client.get("/export.xlsx", query_string=query)
+    assert csv_response.status_code == xlsx_response.status_code == 200
+    assert csv_response.mimetype == "text/csv"
+    assert xlsx_response.mimetype == (
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
+    csv_rows = list(csv.reader(
+        io.StringIO(csv_response.data.decode("utf-8-sig")), delimiter=";",
+    ))
+    expected = [
+        "Номер", "Тема", "Категория", "Приоритет", "Статус", "Автор",
+        "Исполнитель", "Создана", "Решена", "Закрыта",
+    ]
+    assert csv_rows == [expected]
+    workbook = load_workbook(io.BytesIO(xlsx_response.data), read_only=True)
+    try:
+        assert list(workbook.active.values) == [tuple(expected)]
+    finally:
+        workbook.close()
