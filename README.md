@@ -168,14 +168,16 @@ vendor/                   PySocks для установки через SOCKS-п�
 
 ## Документация
 
+[Проверка итоговых DOCX и PDF](docs/acceptance/documents_publication.md), 30.11.2026.
+
 - [Материалы для доработки отчёта по замечаниям преподавателя](docs/report_materials/README.md)
 - [Логические строки: методика и расчёт](docs/logical_loc.md)
 
 - [Итоговый комплект для сдачи](docs/acceptance/final_handout.md)
 - [Финальные проверки версии 2.0.0](docs/acceptance/release_readiness.md)
 
-- [Отчёт по преддипломной практике](practice_docs/README.md)
-- [Техническое задание](practice_docs/Техническое_задание.docx)
+- Отчёт по преддипломной практике: [DOCX](practice_docs/Отчет_преддипломная_практика.docx), [PDF](practice_docs/Отчет_преддипломная_практика.pdf)
+- Техническое задание: [DOCX](practice_docs/Техническое_задание.docx), [PDF](practice_docs/Техническое_задание.pdf)
 
 - [Руководство пользователя](docs/user_guide.md)
 - [Архитектура](docs/architecture.md)

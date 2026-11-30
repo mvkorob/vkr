@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-30",
+  "tested_source_commit": "afb3d6123592a505844755708f3a3e2e7328b46e",
+  "input_archive_sha256": "99e5c6055c19ff993ad6c6630a57962ead322e0d36475051d657c962df7a1400",
+  "documents": [
+    {
+      "document": "Отчет_преддипломная_практика",
+      "pages": 36,
+      "tables": 16,
+      "inline_images": 18,
+      "toc_entries_checked": 28,
+      "docx_sha256": "81b2e581d454b300668443ff8e65cdab748f1214d89a09ac4812ee8cd1caec3c",
+      "pdf_sha256": "90c8cf032d688ed591e703c96870bac25aae070bd5cbb3f7ad3dba0c6f62c18e"
+    },
+    {
+      "document": "Техническое_задание",
+      "pages": 10,
+      "tables": 5,
+      "inline_images": 0,
+      "toc_entries_checked": 0,
+      "docx_sha256": "ae3ad37ebc22d576bdfc744a6fe4b4698ee458bc31daa268b0202ea8e2c4fb01",
+      "pdf_sha256": "ee45cec47e2d90bf5a0210c324661255e540ee1be913e78d3c2034a58dd7f17a"
+    }
+  ],
+  "pytest": {
+    "passed": 76,
+    "failed": 0
+  },
+  "ruff": "passed",
+  "logical_units": 2965,
+  "ticket_screenshot_number": "З-000502",
+  "ticket_images_match_originals": true,
+  "requirements_in_report": 18,
+  "render_settings_changed": false,
+  "local_links_checked": 468,
+  "functional_requirements_match": 12,
+  "pdf_text_within_page_bounds": true
+}

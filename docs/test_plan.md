@@ -44,7 +44,7 @@ python -m ruff check src tests tools run.py wsgi.py
 python tools/offline_check.py
 ```
 
-Состав 67 тестов приведён в [verification.md](verification.md).
+Состав 76 тестов приведён в [verification.md](verification.md).
 Десять проверок предметных функций записаны в [verification_offline.txt](verification_offline.txt).
 Отдельные тесты проверяют запуск WSGI, замену учебных паролей, проверку секретов,
 сохранение данных при повторном старте и защиту исходной базы.
