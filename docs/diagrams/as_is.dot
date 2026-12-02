@@ -1,3 +1,21 @@
-digraph "AS IS" { graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, label="AS IS. Регистрация и обработка заявки до автоматизации", labelloc=t, bgcolor=white, nodesep=.7, ranksep=.7]; node[shape=box,style=rounded,color=black,fontname="DejaVu Sans",fontsize=10]; edge[fontname="DejaVu Sans",fontsize=9,color=black];
-start[label="A1. Получение обращения\nпо почте или телефону"]; record[label="A2. Ручная запись\nсведений"]; assign[label="A3. Передача обращения\nисполнителю"]; work[label="A4. Уточнение и\nустранение проблемы"]; close[label="A5. Закрытие обращения\nв переписке"]; start -> record -> assign -> work -> close;
+digraph Process {
+  graph [rankdir=TB, fontname="Arial", compound=true];
+  node [shape=box, style=rounded, fontname="Arial"];
+  edge [fontname="Arial"];
+  subgraph cluster_employee {
+    label="Сотрудник"; begin [shape=circle, label="", style=filled, width=.2];
+    catalogue [label="Открыть каталог Jira Service Management"];
+    search [label="Найти подраздел каталога"];
+    choice [shape=diamond,label="Выбор формы ясен?"];
+    form [label="Заполнить выбранную форму и зарегистрировать заявку"];
+  }
+  subgraph cluster_specialist {
+    label="Специалист центра защиты информации";
+    help [label="Помочь выбрать форму: АРМ или межсетевой экран"];
+    receive [label="Принять обращение в обработку"];
+    end [shape=doublecircle,label="",width=.2];
+  }
+  begin -> catalogue -> search -> choice;
+  choice -> form [label="Да"]; choice -> help [label="Требуется уточнение"];
+  help -> form; form -> receive -> end;
 }

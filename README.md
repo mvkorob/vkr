@@ -176,7 +176,7 @@ vendor/                   PySocks для установки через SOCKS-п�
 - [Итоговый комплект для сдачи](docs/acceptance/final_handout.md)
 - [Финальные проверки версии 2.0.0](docs/acceptance/release_readiness.md)
 
-- Отчёт по преддипломной практике: [DOCX](practice_docs/Отчет_преддипломная_практика.docx), [PDF](practice_docs/Отчет_преддипломная_практика.pdf)
+- Отчёт по преддипломной практике: [DOCX](practice_docs/Коробейникова_Мария_Вячеславовна_ПД_отчет.docx), [PDF](practice_docs/Коробейникова_Мария_Вячеславовна_ПД_отчет.pdf)
 - Техническое задание: [DOCX](practice_docs/Техническое_задание.docx), [PDF](practice_docs/Техническое_задание.pdf)
 
 - [Руководство пользователя](docs/user_guide.md)

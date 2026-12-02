@@ -1,3 +1,24 @@
-digraph "TO BE" {graph [rankdir=LR,fontname="DejaVu Sans",fontsize=12,label="TO BE. Регистрация и обработка заявки после автоматизации",labelloc=t,bgcolor=white,nodesep=.7,ranksep=.7]; node[shape=box,style=rounded,color=black,fontname="DejaVu Sans",fontsize=10]; edge[fontname="DejaVu Sans",fontsize=9,color=black];
-start[label="A1. Заполнение\nэлектронной формы"]; record[label="A2. Сохранение заявки\nс номером и автором"]; assign[label="A3. Назначение\nспециалиста"]; work[label="A4. Изменение статуса\nи комментарии"]; close[label="A5. Решение и закрытие\nс записью истории"]; start->record->assign->work->close;
+digraph Process {
+  graph [rankdir=TB, fontname="Arial", compound=true];
+  node [shape=box, style=rounded, fontname="Arial"];
+  edge [fontname="Arial"];
+  subgraph cluster_employee {
+    label="Сотрудник"; begin [shape=circle, label="", style=filled, width=.2];
+    form [label="Открыть единую форму по СЗИ"];
+    describe [label="Указать тему и описание симптомов"];
+    choice [shape=diamond,label="СЗИ известно?"];
+    known [label="Выбрать категорию и СЗИ"];
+    unknown [label="Выбрать «Прочее», оставить СЗИ пустым"];
+    submit [label="Указать приоритет и зарегистрировать заявку"];
+  }
+  subgraph cluster_specialist {
+    label="Специалист центра защиты информации";
+    review [label="Изучить карточку, уточнить сведения в комментарии"];
+    result [label="Зафиксировать результат и статус"];
+    end [shape=doublecircle,label="",width=.2];
+  }
+  begin -> form -> describe -> choice;
+  choice -> known [label="Да"]; choice -> unknown [label="Причина неизвестна"];
+  known -> submit; unknown -> submit;
+  submit -> review -> result -> end;
 }

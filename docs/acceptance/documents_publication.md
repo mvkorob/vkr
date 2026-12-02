@@ -6,8 +6,8 @@
 
 | Документ | DOCX | PDF | Страниц | Таблиц | Рисунков |
 | --- | --- | --- | ---: | ---: | ---: |
-| Отчёт | [Word](../../practice_docs/Отчет_преддипломная_практика.docx) | [PDF](../../practice_docs/Отчет_преддипломная_практика.pdf) | 36 | 16 | 18 |
-| Техническое задание | [Word](../../practice_docs/Техническое_задание.docx) | [PDF](../../practice_docs/Техническое_задание.pdf) | 10 | 5 | 0 |
+| Отчёт | [Word](https://github.com/mvkorob/vkr/blob/3205b4bcecbd459192df797ddf5a30651dff0932/practice_docs/Отчет_преддипломная_практика.docx) | [PDF](https://github.com/mvkorob/vkr/blob/3205b4bcecbd459192df797ddf5a30651dff0932/practice_docs/Отчет_преддипломная_практика.pdf) | 36 | 16 | 18 |
+| Техническое задание | [Word](https://github.com/mvkorob/vkr/blob/3205b4bcecbd459192df797ddf5a30651dff0932/practice_docs/Техническое_задание.docx) | [PDF](https://github.com/mvkorob/vkr/blob/3205b4bcecbd459192df797ddf5a30651dff0932/practice_docs/Техническое_задание.pdf) | 10 | 5 | 0 |
 
 ## Проверено
 
