@@ -67,7 +67,8 @@ PUBLIC_PAGES = {
     "status": (
         "Статусы заявок",
         (
-            "Новая - зарегистрирована. В работе - назначен специалист. Приостановлена - "
+            "Новая — заявка зарегистрирована. В работе — обработка заявки началась. "
+            "Текущий исполнитель указан в карточке. Приостановлена — "
             "ожидается уточнение. Решена - проблема устранена. Закрыта - работа завершена."
         ),
     ),
@@ -441,10 +442,13 @@ def create_app(
         user = require_user()
         status = request.args.get("status", "")
         q = request.args.get("q", "")
+        rows, total, page, pages = service.ticket_page(
+            db_path, user, status, q, request.args.get("page", 1, type=int)
+        )
         return show(
             "tickets.html",
             "Заявки",
-            tickets=service.list_tickets(db_path, user, status, q, limit=500),
+            tickets=rows, total=total, page=page, pages=pages,
             status_filter=status,
             search=q,
         )

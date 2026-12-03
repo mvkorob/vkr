@@ -1,5 +1,7 @@
 """Бизнес-операции с заявками и справочниками."""
 
+import re
+
 from .db import connect, transaction
 from .security import clean_text, password_hash
 
@@ -240,25 +242,48 @@ def _ticket_select():
     )
 
 
-def list_tickets(db_path, user, status="", query="", limit=None):
-    parts, params = ([], [])
+def _ticket_filter(user, status, query):
+    parts, params = [], []
     if user["role"] == "requester":
         parts.append("t.author_id=?")
         params.append(user["id"])
     if status in STATUSES:
         parts.append("t.status=?")
         params.append(status)
-    if query.strip():
-        parts.append("(t.title LIKE ? OR t.description LIKE ? OR CAST(t.id AS TEXT) LIKE ?)")
-        params.extend([f"%{query.strip()}%"] * 3)
-    where = " WHERE " + " AND ".join(parts) if parts else ""
+    query = query.strip()
+    if query:
+        conditions = ["t.title LIKE ?", "t.description LIKE ?"]
+        params.extend([f"%{query}%", f"%{query}%"])
+        number = re.fullmatch(r"(?:З-)?([0-9]+)", query, flags=re.IGNORECASE)
+        if number:
+            conditions.append("t.id=?")
+            params.append(number[1].lstrip("0") or "0")
+        parts.append("(" + " OR ".join(conditions) + ")")
+    return (" WHERE " + " AND ".join(parts) if parts else ""), params
+
+
+def list_tickets(db_path, user, status="", query="", limit=None):
+    where, params = _ticket_filter(user, status, query)
+    sql = _ticket_select() + where + " ORDER BY t.id DESC"
+    if limit is not None:
+        sql += " LIMIT ?"
+        params.append(int(limit))
     with connect(db_path) as db:
-        sql = _ticket_select() + where + " ORDER BY t.id DESC"
-        if limit is not None:
-            sql += " LIMIT ?"
-            params.append(int(limit))
-        result = db.execute(sql, params)
-        return [dict(row) for row in result]
+        return [dict(row) for row in db.execute(sql, params)]
+
+
+def ticket_page(db_path, user, status, query, page):
+    page_size = 50
+    where, params = _ticket_filter(user, status, query)
+    with connect(db_path) as db:
+        # Итог и строки страницы относятся к одному снимку базы.
+        db.execute("BEGIN")
+        total = db.execute("SELECT COUNT(*) FROM tickets t" + where, params).fetchone()[0]
+        pages = max(1, (total + page_size - 1) // page_size)
+        page = min(max(1, page), pages)
+        sql = _ticket_select() + where + " ORDER BY t.id DESC LIMIT ? OFFSET ?"
+        rows = db.execute(sql, [*params, page_size, (page - 1) * page_size])
+        return [dict(row) for row in rows], total, page, pages
 
 
 def get_ticket(db_path, user, ticket_id):
@@ -409,7 +434,8 @@ def update_ticket(db_path, user, ticket_id, status, assignee_id, reason_code=Non
                 "                   WHEN ?='resolved' AND status!='resolved' THEN "
                 "datetime('now')\n"
                 "                   WHEN ?='in_progress' THEN NULL ELSE resolved_at END,\n"
-                "               closed_at=CASE WHEN ?='closed' THEN datetime('now') ELSE NULL"
+                "               closed_at=CASE WHEN ?='closed' AND status<>'closed' "
+                "THEN datetime('now') ELSE closed_at"
                 " END WHERE id=?"
             ),
             (status, assignee_id, status, status, status, ticket_id),

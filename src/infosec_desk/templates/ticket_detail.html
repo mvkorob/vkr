@@ -15,6 +15,7 @@
         <div><small>Создана</small><strong>{{ ticket.created_at }}</strong></div>
         <div><small>Решена</small><strong>{{ ticket.resolved_at or 'Не решена' }}</strong></div>
         <div><small>Закрыта</small><strong>{{ ticket.closed_at or 'Не закрыта' }}</strong></div>
+        <div><small>Исполнитель</small><strong>{{ ticket.assignee_name or 'Не назначен' }}</strong></div>
         <div><small>Заявитель</small><strong>{{ ticket.author_name }}</strong></div>
         {% if user.role != 'requester' %}<div><small>Подразделение заявителя</small><strong>{{ ticket.department or 'Не указано' }}</strong></div>{% endif %}
         <div><small>Средство защиты</small><strong>{{ ticket.asset_name or 'Не указано' }}</strong></div>

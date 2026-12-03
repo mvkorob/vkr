@@ -14,7 +14,14 @@
     </label>
     <div class="filter-actions"><button class="secondary" type="submit">Применить</button><a class="button quiet" href="/tickets">Сбросить</a></div>
   </form>
+  <p>Найдено заявок: {{ total }}. Страница {{ page }} из {{ pages }}.</p>
   <div class="table-wrap">{% include '_table.html' %}</div>
+  {% if pages > 1 %}
+  <nav class="inline-actions" aria-label="Страницы реестра">
+    {% if page > 1 %}<a rel="prev" href="{{ url_for('tickets_page', page=page-1, status=status_filter, q=search) }}">Предыдущая</a>{% endif %}
+    {% if page < pages %}<a rel="next" href="{{ url_for('tickets_page', page=page+1, status=status_filter, q=search) }}">Следующая</a>{% endif %}
+  </nav>
+  {% endif %}
 </section>
 {% if user.role != 'requester' %}<div class="inline-actions"><a class="text-link" href="/export.csv?status={{status_filter|urlencode}}&q={{search|urlencode}}">Скачать CSV (с учётом фильтра)</a> | <a class="text-link" href="/export.xlsx?status={{status_filter|urlencode}}&q={{search|urlencode}}">Скачать XLSX (с учётом фильтра)</a></div>{% endif %}
 {% endblock %}
