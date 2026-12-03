@@ -1,216 +1,216 @@
 {
   "metric": "syntax_based_logical_units_v1",
   "totals": {
-    "Python": 938,
-    "SQL": 21,
+    "Python": 980,
+    "SQL": 27,
     "CSS": 1031,
-    "HTML/Jinja2": 975
+    "HTML/Jinja2": 1030
   },
-  "total": 2965,
+  "total": 3068,
   "files": [
     {
       "path": "run.py",
       "language": "Python",
       "logical_units": 52,
-      "sha256": "fcd98ae9fc59c32e57fa094a59e4b9f673e9bfb27cecc1198e648fdf6743d6d6"
+      "sha256": "a3038d27aaaa1b1c2a1c61a2110cbdd766e50726a9e2a91bfb76c0b00a2c0465"
     },
     {
       "path": "sql/schema.sql",
       "language": "SQL",
-      "logical_units": 21,
-      "sha256": "f86bfd94f216316262437f374dd8b8f1c0f760533ad5145fb0bebfb44a6d835e"
+      "logical_units": 27,
+      "sha256": "598bd067f3d5182fa7ab98ed5bd87769f5793733fa1c10792bdda8681a36d8d4"
     },
     {
       "path": "src/infosec_desk/__init__.py",
       "language": "Python",
       "logical_units": 1,
-      "sha256": "9eafe3d3fdd4f4040693f9939a4235b5c66aa3ede686d3071fdadb5d5b58c128"
+      "sha256": "f839d92435d5cf93429280d44fe7961ace9318c32f43d462539a7f375be9ec0a"
     },
     {
       "path": "src/infosec_desk/__main__.py",
       "language": "Python",
       "logical_units": 109,
-      "sha256": "0f03fb4a0bc8893336e94e2f8e70668ce238b1d584dcab98443fea4479ac022a"
+      "sha256": "321de41469edae49fefe702c653324a80eb0bb1f01263325bdd72b976f6b79c7"
     },
     {
       "path": "src/infosec_desk/db.py",
       "language": "Python",
-      "logical_units": 28,
-      "sha256": "dcc534ccb6ba0585844bc0aa90284f8aa48ee4a79d8700cd04ea32fe61c39e04"
+      "logical_units": 34,
+      "sha256": "41180f8a327adf3a39a968e9801a3095d345d6375c6654fa7a50ce1f12b6f5e2"
     },
     {
       "path": "src/infosec_desk/exchange.py",
       "language": "Python",
       "logical_units": 50,
-      "sha256": "f5cdbda77332abf92ded29d0ab424943902ced977c466472e8650d7693502543"
+      "sha256": "1778a9576de7e6d8b14ad41e00375e3e1cffd4af38411c17e95dbfe1e154f6ad"
     },
     {
       "path": "src/infosec_desk/maintenance.py",
       "language": "Python",
       "logical_units": 41,
-      "sha256": "4703bbefaf007c93e1e4d15a26c4ed72d8123bb08cfecd3dc0207747380262ff"
+      "sha256": "ee0a361be0706206cb1a08e20f5e34321416f7ab2e30b5697f7870248a7eb03d"
     },
     {
       "path": "src/infosec_desk/security.py",
       "language": "Python",
       "logical_units": 27,
-      "sha256": "507338fff515678cf9c4ae22cdbf58522c368d5d11ccde8dd5c566b4b2133a94"
+      "sha256": "78e72e5208eea0fa26f6ebfadda8aba074fb17d05c46ef2e598d294590f62974"
     },
     {
       "path": "src/infosec_desk/service.py",
       "language": "Python",
-      "logical_units": 275,
-      "sha256": "d08f39e92519cd35c894e4bf52886d7e28e8ad7732e78ce3b02198c0a4366cee"
+      "logical_units": 303,
+      "sha256": "6cd55f416c3d58e4824c671662ac34962404b6dc783e3b2dfaf25e64e9a74331"
     },
     {
       "path": "src/infosec_desk/static/style.css",
       "language": "CSS",
       "logical_units": 1031,
-      "sha256": "3d315cf28d42b6a721042ff52cd1f7084c90c016bf4f89d69f2663c68f39e0ff"
+      "sha256": "6ce96a8bc74770f33ed6d0c55c33304879caca57d11e011040584af9b6351831"
     },
     {
       "path": "src/infosec_desk/templates/_table.html",
       "language": "HTML/Jinja2",
       "logical_units": 40,
-      "sha256": "2964c5bd6fcdfdcb4ba7f23d7e7e42a4a8b3f64643ea9734e63118029eaede5e"
+      "sha256": "abc00bad11945c6bdaca26a9707fc5cac11c8ddd2459dc8ea78db9d859035bf9"
     },
     {
       "path": "src/infosec_desk/templates/admin_analytics.html",
       "language": "HTML/Jinja2",
       "logical_units": 22,
-      "sha256": "f37d457d860ba772bea546cc050869411ff9a6fe6b578093fcb68d5cddbdf33f"
+      "sha256": "6835f08b65f9189f6287be9de1c80996fe5e3d61a5b21f1525bfc01176b77ef2"
     },
     {
       "path": "src/infosec_desk/templates/admin_exchange.html",
       "language": "HTML/Jinja2",
       "logical_units": 23,
-      "sha256": "5146982e2a066f56d580d19b0f728e4efd7f73e5735c7ae501a1d1d760908c37"
+      "sha256": "d65a32a0c9367636a1c323f46438bde21cc41dc6e86865b846de9107e584e9a2"
     },
     {
       "path": "src/infosec_desk/templates/admin_feedback.html",
       "language": "HTML/Jinja2",
       "logical_units": 42,
-      "sha256": "bd1b9025953ab17e16842ac13772c5e5741363feb50d097c2f78fc7b165b1995"
+      "sha256": "66877c21a1e1df34c7d9f3611aa4a8f7e244ca68d5adf1859fec2ef843246325"
     },
     {
       "path": "src/infosec_desk/templates/admin_services.html",
       "language": "HTML/Jinja2",
       "logical_units": 59,
-      "sha256": "be1af35e07659e9cb0961233dece390f65f19aa24de40214d813d452ede0bf57"
+      "sha256": "7fa27b82bf5fb1c702a9232a90d5cee50025ba24313a9f505871b5b75f09ea73"
     },
     {
       "path": "src/infosec_desk/templates/admin_settings.html",
       "language": "HTML/Jinja2",
       "logical_units": 22,
-      "sha256": "7ca23e8c4865604392d0cd722f87782d5005f8f38e5c235b3ee432edd7877c2c"
+      "sha256": "5e670d45a8bdb1646b680c8ce92cd830b53aa3e18ae6eada344830cc516d19f0"
     },
     {
       "path": "src/infosec_desk/templates/assets.html",
       "language": "HTML/Jinja2",
       "logical_units": 86,
-      "sha256": "91f2ca97181128cf967924b207415190f844500e92a5d081147d0a90733dc38a"
+      "sha256": "7be588c2145b6c72365f1b0692d2b24b08185eafcd87d945ba730cde16c538d7"
     },
     {
       "path": "src/infosec_desk/templates/audit.html",
       "language": "HTML/Jinja2",
       "logical_units": 38,
-      "sha256": "7c42246599fcc0f3e912b77899bfbb71923a2497050afb66a99595b4328b568a"
+      "sha256": "afdfeed0112e0fdf1d26e4a84dbbdca182342d001eccd557366fa8cdb39d5a37"
     },
     {
       "path": "src/infosec_desk/templates/base.html",
       "language": "HTML/Jinja2",
       "logical_units": 120,
-      "sha256": "33fa0f37eb1c0dd32f40aa661b228376206f89a74d766cae87ce32fdac521b92"
+      "sha256": "b197116be357da41b1a8f7f1d35f4826e60407f027725e62308328c361e8be90"
     },
     {
       "path": "src/infosec_desk/templates/dashboard.html",
       "language": "HTML/Jinja2",
       "logical_units": 37,
-      "sha256": "7e013b258a21408cf7424aa48ed55ef140ac60ab7292a8374ba81086aa5d6aab"
+      "sha256": "b37ba4511373c6ecbdb373316cfbf8319fb014919c7a72573593578c2efed41e"
     },
     {
       "path": "src/infosec_desk/templates/error.html",
       "language": "HTML/Jinja2",
       "logical_units": 12,
-      "sha256": "8e890151d0140d10ef6262a6a3667b4f79c9068d799cd73fe7f68354c762ebd4"
+      "sha256": "9867c866853659706c7e148ed5cb9328576129c4fb0eb7bcc9d5f4c3cd7d8a4d"
     },
     {
       "path": "src/infosec_desk/templates/feedback.html",
       "language": "HTML/Jinja2",
       "logical_units": 21,
-      "sha256": "cee9208ef7b16da36f5cc7b8bde60ea3630c986f89ec727ef1fe4dff1fa3f92a"
+      "sha256": "969ec33b5e096a8971b8a4c4dfdea03170ed53c1498b3bd2bf3ba5253c07bb62"
     },
     {
       "path": "src/infosec_desk/templates/login.html",
       "language": "HTML/Jinja2",
       "logical_units": 16,
-      "sha256": "f67770b05efac2d980a9ada62bc359d5af17e125810e4d71893ee0d22cf77561"
+      "sha256": "09665e0badc1c29e3f5b20ade39ff13a2b9e178bac38bc18f022e2cf54a96066"
     },
     {
       "path": "src/infosec_desk/templates/my_activity.html",
       "language": "HTML/Jinja2",
       "logical_units": 18,
-      "sha256": "b10d277e19fbca16804eaa0f6f2906371d03085a2d086da33c036d383565d22e"
+      "sha256": "44020753d6189414150cf167eac8665d6ab5d3f403bb5388550d0ce8df03611d"
     },
     {
       "path": "src/infosec_desk/templates/notifications.html",
       "language": "HTML/Jinja2",
       "logical_units": 24,
-      "sha256": "ecd2538426d2c93f215b37af5e4d80cfbf65143cdd43fd3737a7a3196414db36"
+      "sha256": "9ec40c22ec8d7d64b5dbcb530dff53eeb633e48eb6f6fd8f5c2ea226d46004e8"
     },
     {
       "path": "src/infosec_desk/templates/personal_help.html",
       "language": "HTML/Jinja2",
       "logical_units": 13,
-      "sha256": "0d5a6653bdf980a09a09b477169a3492337afc09dd004c7f86a1cff0f5e217a6"
+      "sha256": "e3355a78d660d74d28d1f97629a078bfa83e18b62a306283e3d93726e35df709"
     },
     {
       "path": "src/infosec_desk/templates/profile.html",
       "language": "HTML/Jinja2",
       "logical_units": 21,
-      "sha256": "2dfd9b528a3df7f30721e49639d0d38409e3115bf53727547872bc32b490dd7c"
+      "sha256": "f3daac511c0a2b8e4cc139baf9df780e003555bc1f4cd65650dee127e2517511"
     },
     {
       "path": "src/infosec_desk/templates/public_page.html",
       "language": "HTML/Jinja2",
       "logical_units": 27,
-      "sha256": "b45ab249099f26d2ed22535725f0fefa2944d63e240d4a74cd47411bf82e0fba"
+      "sha256": "9b044236e7742575827984110231cc66b8e3be766381999f041a04248c7f39e5"
     },
     {
       "path": "src/infosec_desk/templates/ticket_detail.html",
       "language": "HTML/Jinja2",
-      "logical_units": 152,
-      "sha256": "e63574f353dc417c4eb248db733cc3656b6440fa7a197e50dcfe4a39ae118cac"
+      "logical_units": 202,
+      "sha256": "52d15d8a36e1e38dafcfdaab3c5f6fc815c71cdc8e2a0b1692014eb3bddd0203"
     },
     {
       "path": "src/infosec_desk/templates/ticket_new.html",
       "language": "HTML/Jinja2",
       "logical_units": 55,
-      "sha256": "564d9d19633c6377fb3fc9ff82737c7a7143588950f25403c249f6b26a27cf44"
+      "sha256": "97e5984a52df769c359bf04719f76901b714399b24bd99dd8ae065d50105d895"
     },
     {
       "path": "src/infosec_desk/templates/tickets.html",
       "language": "HTML/Jinja2",
       "logical_units": 34,
-      "sha256": "7d500c7d9c5a1fb9c11370771d53bb9a42906ba16b8aa5bba2645cc50164bdb4"
+      "sha256": "776cade788ae170c16b0d76b1576c407b0893b7e4fadb149ade9d23dac211b05"
     },
     {
       "path": "src/infosec_desk/templates/users.html",
       "language": "HTML/Jinja2",
-      "logical_units": 93,
-      "sha256": "685d861b3ae48b45472f9764aa474b4f23972edb02a0ccbc85575bb402c50f83"
+      "logical_units": 98,
+      "sha256": "c76463e913144777c10ba5f6b73856a1b9b962f7389a9b2dad122b173e164be3"
     },
     {
       "path": "src/infosec_desk/web.py",
       "language": "Python",
-      "logical_units": 330,
-      "sha256": "a1596acbbf9799926974f47360433ba5ec4ffacebdab9254aa8036922756a95e"
+      "logical_units": 338,
+      "sha256": "d33a7d2af02cde1e4c1e0e9fd2678274f8e7ee0384f822b63e1d8c16c2b42dc3"
     },
     {
       "path": "wsgi.py",
       "language": "Python",
       "logical_units": 25,
-      "sha256": "d37f0e83d27ddc2c3524697b2f54fc3ac12e54a6d0d620393e1c791f20adb813"
+      "sha256": "f1f2368b14cdd2e7c22344417b7169854f2433dcf776b5e43644da31904ce6d4"
     }
   ]
 }
