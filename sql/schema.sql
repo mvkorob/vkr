@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash TEXT NOT NULL,
     role TEXT NOT NULL CHECK (role IN ('requester', 'operator', 'admin')),
     active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    department TEXT
 );
 CREATE TABLE IF NOT EXISTS assets (
     id INTEGER PRIMARY KEY,
@@ -42,7 +43,10 @@ CREATE TABLE IF NOT EXISTS comments (
     ticket_id INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
     author_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
     body TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    edited_at TEXT,
+    editor_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    visibility TEXT NOT NULL DEFAULT 'participants' CHECK (visibility IN ('participants','staff'))
 );
 CREATE TABLE IF NOT EXISTS audit_events (
     id INTEGER PRIMARY KEY,
@@ -82,7 +86,9 @@ CREATE TABLE IF NOT EXISTS ticket_status_history (
  id INTEGER PRIMARY KEY, ticket_id INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
  actor_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
  old_status TEXT, new_status TEXT NOT NULL,
- occurred_at TEXT NOT NULL DEFAULT (datetime('now'))
+ occurred_at TEXT NOT NULL DEFAULT (datetime('now')),
+    reason_code TEXT,
+    comment_id INTEGER REFERENCES comments(id) ON DELETE SET NULL
 );
 -- Сообщения пользователя о назначении, комментариях и смене статуса.
 CREATE TABLE IF NOT EXISTS notifications (
@@ -99,3 +105,29 @@ CREATE INDEX IF NOT EXISTS idx_attachments_ticket ON ticket_attachments(ticket_i
 CREATE INDEX IF NOT EXISTS idx_feedback_state ON feedback_messages(state,created_at);
 CREATE INDEX IF NOT EXISTS idx_history_ticket ON ticket_status_history(ticket_id,id);
 CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id,is_read,id);
+CREATE TRIGGER IF NOT EXISTS history_comment_insert
+BEFORE INSERT ON ticket_status_history
+WHEN NEW.comment_id IS NOT NULL AND NOT EXISTS (
+    SELECT 1 FROM comments WHERE id=NEW.comment_id AND ticket_id=NEW.ticket_id
+)
+BEGIN
+    SELECT RAISE(ABORT, 'Пояснение должно относиться к этой заявке');
+END;
+
+CREATE TRIGGER IF NOT EXISTS history_comment_update
+BEFORE UPDATE OF ticket_id, comment_id ON ticket_status_history
+WHEN NEW.comment_id IS NOT NULL AND NOT EXISTS (
+    SELECT 1 FROM comments WHERE id=NEW.comment_id AND ticket_id=NEW.ticket_id
+)
+BEGIN
+    SELECT RAISE(ABORT, 'Пояснение должно относиться к этой заявке');
+END;
+
+CREATE TRIGGER IF NOT EXISTS linked_comment_move
+BEFORE UPDATE OF ticket_id ON comments
+WHEN EXISTS (
+    SELECT 1 FROM ticket_status_history WHERE comment_id=OLD.id AND ticket_id<>NEW.ticket_id
+)
+BEGIN
+    SELECT RAISE(ABORT, 'Комментарий связан с переходом другой заявки');
+END;

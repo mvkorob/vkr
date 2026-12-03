@@ -37,6 +37,10 @@ def test_existing_database_remains_usable_after_flask_migration(tmp_path):
             "INSERT INTO audit_events(actor_id,ticket_id,action,details) VALUES(?,?,?,?)",
             (1, 1, "created", "Заявка зарегистрирована до переноса"),
         )
+        original_columns = {
+            table: ",".join(row[1] for row in db.execute(f"PRAGMA table_info({table})"))
+            for table in tables
+        }
         original = {
             table: db.execute(f"SELECT * FROM {table} ORDER BY id").fetchall() for table in tables
         }
@@ -46,7 +50,10 @@ def test_existing_database_remains_usable_after_flask_migration(tmp_path):
     initialize(path)
     with connect(path) as db:
         for table in tables:
-            actual = [tuple(row) for row in db.execute(f"SELECT * FROM {table} ORDER BY id")]
+            columns = original_columns[table]
+            actual = [
+                tuple(row) for row in db.execute(f"SELECT {columns} FROM {table} ORDER BY id")
+            ]
             assert actual == original[table]
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
 

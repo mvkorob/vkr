@@ -36,6 +36,7 @@
               <div class="form-grid">
                 <label>Логин<input name="username" value="{{ member.username }}" required maxlength="40"></label>
                 <label>ФИО<input name="full_name" value="{{ member.full_name }}" required maxlength="120"></label>
+                <label>Подразделение<input name="department" value="{{ member.department or '' }}" maxlength="120"></label>
                 <label>Роль<select name="role">{% for key,label in roles.items() %}<option value="{{ key }}" {% if key==member.role %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
                 <label>Состояние<select name="active"><option value="1" {% if member.active %}selected{% endif %}>Активен</option><option value="0" {% if not member.active %}selected{% endif %}>Отключен</option></select></label>
               </div>
@@ -57,6 +58,7 @@
       <div class="form-grid">
         <label for="user-login">Логин<input id="user-login" name="username" required minlength="3" maxlength="40" autocomplete="off" placeholder="Например, ivanov"></label>
         <label for="user-fullname">ФИО<input id="user-fullname" name="full_name" required maxlength="120" placeholder="Фамилия Имя Отчество"></label>
+        <label>Подразделение<input name="department" maxlength="120"></label>
         <label for="user-role">Роль<select id="user-role" name="role">{% for key,label in roles.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
         <label for="user-pass">Начальный пароль<input id="user-pass" type="password" name="password" minlength="10" required autocomplete="new-password"><span class="hint">Не менее 10 символов</span></label>
       </div>

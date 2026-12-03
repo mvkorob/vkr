@@ -19,6 +19,11 @@ STATUSES = {
     "resolved": "Решена",
     "closed": "Закрыта",
 }
+REASONS = {
+    "need_info": "Нужны сведения от заявителя",
+    "maintenance": "Ожидание технических работ",
+    "completed": "Работы выполнены",
+}
 ROLES = {"requester": "Заявитель", "operator": "Специалист", "admin": "Администратор"}
 TRANSITIONS = {
     "new": {"in_progress", "on_hold"},
@@ -29,7 +34,7 @@ TRANSITIONS = {
 }
 
 
-def create_user(db_path, username, full_name, password, role="requester"):
+def create_user(db_path, username, full_name, password, role="requester", department=""):
     username = clean_text(username, "Логин", minimum=3, maximum=40).lower()
     full_name = clean_text(full_name, "ФИО", maximum=120)
     if not all(ch.isascii() and (ch.isalnum() or ch in "._-") for ch in username):
@@ -38,8 +43,9 @@ def create_user(db_path, username, full_name, password, role="requester"):
         raise ValueError("Недопустимая роль")
     with transaction(db_path) as db:
         cursor = db.execute(
-            "INSERT INTO users(username,full_name,password_hash,role) VALUES(?,?,?,?)",
-            (username, full_name, password_hash(password), role),
+            "INSERT INTO users(username,full_name,password_hash,role,department) VALUES(?,?,?,?,?)",
+            (username, full_name, password_hash(password), role,
+             clean_text(department, "Подразделение", minimum=0, maximum=120) or None),
         )
         return cursor.lastrowid
 
@@ -85,7 +91,7 @@ def users(db_path):
         return [
             dict(row)
             for row in db.execute(
-                "SELECT id,username,full_name,role,active FROM users ORDER BY full_name"
+                "SELECT id,username,full_name,role,active,department FROM users ORDER BY full_name"
             )
         ]
 
@@ -114,7 +120,7 @@ def add_asset(db_path, inventory_no, name, location, protection_class, descripti
         return cursor.lastrowid
 
 
-def edit_user(db_path, actor, user_id, username, full_name, role, active=True):
+def edit_user(db_path, actor, user_id, username, full_name, role, active=True, department=None):
     """Администратор корректирует запись, не удаляя историю заявок."""
     if actor["role"] != "admin":
         raise PermissionError("Недостаточно прав")
@@ -137,9 +143,13 @@ def edit_user(db_path, actor, user_id, username, full_name, role, active=True):
             ).fetchone()[0]
             if total <= 1:
                 raise ValueError("В системе должен остаться активный администратор")
+        if department is None:
+            department = old["department"]
+        else:
+            department = clean_text(department, "Подразделение", minimum=0, maximum=120) or None
         db.execute(
-            "UPDATE users SET username=?,full_name=?,role=?,active=? WHERE id=?",
-            (username, full_name, role, active, user_id),
+            "UPDATE users SET username=?,full_name=?,role=?,active=?,department=? WHERE id=?",
+            (username, full_name, role, active, department, user_id),
         )
         db.execute(
             "INSERT INTO audit_events(actor_id,action,details) VALUES(?,?,?)",
@@ -223,7 +233,7 @@ def delete_asset(db_path, actor, asset_id):
 def _ticket_select():
     return (
         "SELECT t.*, a.name AS asset_name, u.full_name AS author_name,\n"
-        "        s.full_name AS assignee_name FROM tickets t\n"
+        "        u.department AS department, s.full_name AS assignee_name FROM tickets t\n"
         "        JOIN users u ON t.author_id=u.id\n"
         "        LEFT JOIN users s ON t.assignee_id=s.id\n"
         "        LEFT JOIN assets a ON t.asset_id=a.id"
@@ -257,12 +267,12 @@ def get_ticket(db_path, user, ticket_id):
         if not row or (user["role"] == "requester" and row["author_id"] != user["id"]):
             return None
         notes = db.execute(
-            (
-                "SELECT c.*,u.full_name AS author_name FROM comments c\n"
-                "               JOIN users u ON u.id=c.author_id\n"
-                "               WHERE c.ticket_id=? ORDER BY c.id"
-            ),
-            (ticket_id,),
+            """SELECT c.*, u.full_name AS author_name, e.full_name AS editor_name
+               FROM comments c JOIN users u ON u.id=c.author_id
+               LEFT JOIN users e ON e.id=c.editor_id
+               WHERE c.ticket_id=? AND (c.visibility='participants' OR ?)
+               ORDER BY c.id""",
+            (ticket_id, user["role"] in {"operator", "admin"}),
         ).fetchall()
         events = db.execute(
             (
@@ -309,15 +319,22 @@ def create_ticket(db_path, user, title, description, category, priority, asset_i
         return ticket_id
 
 
-def add_comment(db_path, user, ticket_id, body):
+def add_comment(db_path, user, ticket_id, body, visibility="participants"):
     body = clean_text(body, "Комментарий", minimum=2, maximum=2000)
-    if get_ticket(db_path, user, ticket_id) is None:
-        raise PermissionError("Заявка недоступна")
+    if visibility not in {"participants", "staff"}:
+        raise ValueError("Недопустимый вид комментария")
+    if visibility == "staff" and user["role"] not in {"operator", "admin"}:
+        raise PermissionError("Недостаточно прав")
     with transaction(db_path) as db:
+        ticket = db.execute("SELECT author_id FROM tickets WHERE id=?", (ticket_id,)).fetchone()
+        if not ticket or (user["role"] == "requester" and ticket["author_id"] != user["id"]):
+            raise PermissionError("Заявка недоступна")
         db.execute(
-            "INSERT INTO comments(ticket_id,author_id,body) VALUES(?,?,?)",
-            (ticket_id, user["id"], body),
+            "INSERT INTO comments(ticket_id,author_id,body,visibility) VALUES(?,?,?,?)",
+            (ticket_id, user["id"], body, visibility),
         )
+        if visibility == "staff":
+            return
         db.execute(
             "INSERT INTO audit_events(actor_id,ticket_id,action,details) VALUES(?,?,?,?)",
             (user["id"], ticket_id, "commented", "Добавлен комментарий"),
@@ -332,7 +349,27 @@ def add_comment(db_path, user, ticket_id, body):
             )
 
 
-def update_ticket(db_path, user, ticket_id, status, assignee_id):
+def edit_comment(db_path, user, ticket_id, comment_id, body):
+    with transaction(db_path) as db:
+        item = db.execute(
+            """SELECT c.author_id, c.visibility, t.author_id AS requester
+               FROM comments c JOIN tickets t ON t.id=c.ticket_id
+               WHERE c.id=? AND t.id=?""", (comment_id, ticket_id),
+        ).fetchone()
+        if not item or (user["role"] != "admin" and item["author_id"] != user["id"]):
+            raise PermissionError("Комментарий недоступен")
+        if user["role"] == "requester" and (
+            item["requester"] != user["id"] or item["visibility"] != "participants"
+        ):
+            raise PermissionError("Комментарий недоступен")
+        body = clean_text(body, "Комментарий", minimum=2, maximum=2000)
+        db.execute(
+            "UPDATE comments SET body=?, edited_at=datetime('now'), editor_id=? WHERE id=?",
+            (body, user["id"], comment_id),
+        )
+
+
+def update_ticket(db_path, user, ticket_id, status, assignee_id, reason_code=None, comment_id=None):
     if user["role"] not in {"operator", "admin"}:
         raise PermissionError("Недостаточно прав")
     if status not in STATUSES:
@@ -343,6 +380,14 @@ def update_ticket(db_path, user, ticket_id, status, assignee_id):
         ).fetchone()
         if not current:
             raise ValueError("Заявка не найдена")
+        if reason_code and reason_code not in REASONS:
+            raise ValueError("Неизвестная причина перехода")
+        if (reason_code or comment_id is not None) and status == current["status"]:
+            raise ValueError("Пояснение относится к смене статуса")
+        if comment_id is not None and not db.execute(
+            "SELECT 1 FROM comments WHERE id=? AND ticket_id=?", (comment_id, ticket_id)
+        ).fetchone():
+            raise ValueError("Пояснение должно относиться к этой заявке")
         if status != current["status"] and status not in TRANSITIONS[current["status"]]:
             raise ValueError("Недопустимый переход между статусами")
         if assignee_id is not None:
@@ -391,11 +436,11 @@ def update_ticket(db_path, user, ticket_id, status, assignee_id):
         if status != current["status"]:
             db.execute(
                 (
-                    "INSERT INTO "
-                    "ticket_status_history(ticket_id,actor_id,old_status,new_status) "
-                    "VALUES(?,?,?,?)"
+                    "INSERT INTO ticket_status_history(ticket_id,actor_id,old_status,"
+                    "new_status,reason_code,comment_id) "
+                    "VALUES(?,?,?,?,?,?)"
                 ),
-                (ticket_id, user["id"], current["status"], status),
+                (ticket_id, user["id"], current["status"], status, reason_code or None, comment_id),
             )
         requester = db.execute("SELECT author_id FROM tickets WHERE id=?", (ticket_id,)).fetchone()[
             0
@@ -550,18 +595,20 @@ def get_attachment(db_path, user, attachment_id):
         return dict(row)
 
 
-def status_history(db_path, ticket_id):
+def status_history(db_path, user, ticket_id):
+    staff = user["role"] in {"operator", "admin"}
     with connect(db_path) as db:
-        return [
-            dict(x)
-            for x in db.execute(
-                (
-                    "SELECT h.*,u.full_name actor_name FROM ticket_status_history h LEFT JOIN"
-                    " users u ON u.id=h.actor_id WHERE h.ticket_id=? ORDER BY h.id DESC"
-                ),
-                (ticket_id,),
-            )
-        ]
+        rows = db.execute(
+            """SELECT h.occurred_at, h.old_status, h.new_status, h.reason_code,
+                      u.full_name AS actor_name, c.body AS explanation
+               FROM ticket_status_history h JOIN tickets t ON t.id=h.ticket_id
+               LEFT JOIN users u ON u.id=h.actor_id
+               LEFT JOIN comments c ON c.id=h.comment_id AND c.ticket_id=t.id
+                                    AND (c.visibility='participants' OR ?)
+               WHERE t.id=? AND (t.author_id=? OR ?) ORDER BY h.id DESC""",
+            (staff, ticket_id, user["id"], staff),
+        )
+        return [dict(row) for row in rows]
 
 
 def user_notifications(db_path, user_id):

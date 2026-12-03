@@ -495,7 +495,8 @@ def create_app(
             assignees=assignees,
             transitions=service.TRANSITIONS[ticket["status"]],
             attachments=service.list_attachments(db_path, ticket_id),
-            history=service.status_history(db_path, ticket_id),
+            history=service.status_history(db_path, user, ticket_id),
+            reasons=service.REASONS,
         )
 
     @app.post("/tickets/<int:ticket_id>/comments")
@@ -503,12 +504,25 @@ def create_app(
         user = require_user()
         data = secure_form()
         try:
-            service.add_comment(db_path, user, ticket_id, str(data.get("body", "")))
+            service.add_comment(db_path, user, ticket_id, str(data.get("body", "")),
+                                data.get("visibility", "participants"))
         except ValueError as exc:
             return forward(f"/tickets/{ticket_id}", error=str(exc))
         except PermissionError:
             abort(404)
         return forward(f"/tickets/{ticket_id}", message="Комментарий сохранён")
+
+    @app.post("/tickets/<int:ticket_id>/comments/<int:comment_id>/edit")
+    def comment_edit(ticket_id, comment_id):
+        user = require_user()
+        data = secure_form()
+        try:
+            service.edit_comment(db_path, user, ticket_id, comment_id, str(data.get("body", "")))
+        except PermissionError:
+            abort(404)
+        except ValueError as exc:
+            return forward(f"/tickets/{ticket_id}", error=str(exc))
+        return forward(f"/tickets/{ticket_id}", message="Комментарий изменён")
 
     @app.post("/tickets/<int:ticket_id>/update")
     def update_ticket_post(ticket_id):
@@ -517,7 +531,9 @@ def create_app(
         try:
             assignee_id = int(data["assignee_id"]) if data.get("assignee_id") else None
             service.update_ticket(
-                db_path, user, ticket_id, str(data.get("status", "")), assignee_id
+                db_path, user, ticket_id, str(data.get("status", "")), assignee_id,
+                data.get("reason_code") or None,
+                int(data["comment_id"]) if data.get("comment_id") else None,
             )
         except (ValueError, sqlite3.IntegrityError) as exc:
             return forward(f"/tickets/{ticket_id}", error=str(exc))
@@ -613,7 +629,9 @@ def create_app(
         d = secure_form()
         try:
             service.create_user(
-                db_path, *[str(d.get(x, "")) for x in ("username", "full_name", "password", "role")]
+                db_path,
+                *[str(d.get(x, "")) for x in ("username", "full_name", "password", "role")],
+                department=d.get("department", ""),
             )
         except (ValueError, sqlite3.IntegrityError) as exc:
             return forward("/users", error=str(exc))
@@ -631,7 +649,7 @@ def create_app(
                 str(d.get("username", "")),
                 str(d.get("full_name", "")),
                 str(d.get("role", "requester")),
-                d.get("active") == "1",
+                d.get("active") == "1", department=d.get("department"),
             )
         except (ValueError, sqlite3.IntegrityError) as exc:
             return forward("/users", error=str(exc))
