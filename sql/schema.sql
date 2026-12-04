@@ -105,6 +105,14 @@ CREATE INDEX IF NOT EXISTS idx_attachments_ticket ON ticket_attachments(ticket_i
 CREATE INDEX IF NOT EXISTS idx_feedback_state ON feedback_messages(state,created_at);
 CREATE INDEX IF NOT EXISTS idx_history_ticket ON ticket_status_history(ticket_id,id);
 CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id,is_read,id);
+CREATE INDEX IF NOT EXISTS idx_audit_events_actor_id ON audit_events(actor_id);
+CREATE INDEX IF NOT EXISTS idx_comments_editor_id ON comments(editor_id);
+CREATE INDEX IF NOT EXISTS idx_comments_author_id ON comments(author_id);
+CREATE INDEX IF NOT EXISTS idx_notifications_ticket_id ON notifications(ticket_id);
+CREATE INDEX IF NOT EXISTS idx_ticket_attachments_author_id ON ticket_attachments(author_id);
+CREATE INDEX IF NOT EXISTS idx_history_comment_id ON ticket_status_history(comment_id);
+CREATE INDEX IF NOT EXISTS idx_history_actor_id ON ticket_status_history(actor_id);
+CREATE INDEX IF NOT EXISTS idx_tickets_asset_id ON tickets(asset_id);
 CREATE TRIGGER IF NOT EXISTS history_comment_insert
 BEFORE INSERT ON ticket_status_history
 WHEN NEW.comment_id IS NOT NULL AND NOT EXISTS (
