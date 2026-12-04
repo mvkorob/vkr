@@ -1,6 +1,6 @@
 # Документы преддипломной практики
 
-Редакция для проверки от 03.12.2026. Период по ИЗ — 09.11–06.12.2026. Контрольная версия InfoSec Desk 2.0.0 — [67cbb80](https://github.com/mvkorob/vkr/commit/67cbb80a49ac964156bc4d1a73c48f8e14e5750e).
+Редакция для проверки от 03.12.2026. Период по ИЗ — 09.11–06.12.2026. Контрольная версия InfoSec Desk 2.0.0 — [c5683da](https://github.com/mvkorob/vkr/commit/c5683da29ed9dfd9163a838b79e2a41e53457412).
 
 | Материал | Редактируемый файл | Просмотр |
 | --- | --- | --- |
@@ -18,3 +18,5 @@ py -3.12 practice_docs\sql\build_demo.py instance\rebuilt.sqlite3
 ```
 
 [DDL схемы](../sql/schema.sql) · [Наполнение](sql/populate.sql) · [Скрипт создания](sql/build_demo.py) · [Три агрегатных запроса](sql/summary_queries.sql).
+
+[Скачать весь комплект ZIP](https://github.com/mvkorob/vkr/archive/refs/heads/submission/practice-registry-2026-12-03.zip) · [ER-схема с кратностями](../docs/diagrams/infosec-desk-er.png) · [Модель ERD Editor](../docs/diagrams/infosec-desk.erd.json) · [Протокол проверки регрессий](../docs/acceptance/registry_review/README.md).

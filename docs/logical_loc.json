@@ -1,12 +1,12 @@
 {
   "metric": "syntax_based_logical_units_v1",
   "totals": {
-    "Python": 980,
+    "Python": 1000,
     "SQL": 27,
     "CSS": 1031,
-    "HTML/Jinja2": 1030
+    "HTML/Jinja2": 1046
   },
-  "total": 3068,
+  "total": 3104,
   "files": [
     {
       "path": "run.py",
@@ -59,8 +59,8 @@
     {
       "path": "src/infosec_desk/service.py",
       "language": "Python",
-      "logical_units": 303,
-      "sha256": "6cd55f416c3d58e4824c671662ac34962404b6dc783e3b2dfaf25e64e9a74331"
+      "logical_units": 322,
+      "sha256": "9e74fe2df0d2cd34782eaecd63e91a7f99959ee4c909fb0c112842ab16d4ad89"
     },
     {
       "path": "src/infosec_desk/static/style.css",
@@ -179,8 +179,8 @@
     {
       "path": "src/infosec_desk/templates/ticket_detail.html",
       "language": "HTML/Jinja2",
-      "logical_units": 202,
-      "sha256": "52d15d8a36e1e38dafcfdaab3c5f6fc815c71cdc8e2a0b1692014eb3bddd0203"
+      "logical_units": 206,
+      "sha256": "f077076bf573736234ca5ed40acd33df10d4f7abfd6b873a75b403105953aa5b"
     },
     {
       "path": "src/infosec_desk/templates/ticket_new.html",
@@ -191,8 +191,8 @@
     {
       "path": "src/infosec_desk/templates/tickets.html",
       "language": "HTML/Jinja2",
-      "logical_units": 34,
-      "sha256": "776cade788ae170c16b0d76b1576c407b0893b7e4fadb149ade9d23dac211b05"
+      "logical_units": 46,
+      "sha256": "ea205e0e0e9b69613de63322d83298a55a9f568cb4fa19c6344bb8ce4c44bc28"
     },
     {
       "path": "src/infosec_desk/templates/users.html",
@@ -203,8 +203,8 @@
     {
       "path": "src/infosec_desk/web.py",
       "language": "Python",
-      "logical_units": 338,
-      "sha256": "d33a7d2af02cde1e4c1e0e9fd2678274f8e7ee0384f822b63e1d8c16c2b42dc3"
+      "logical_units": 339,
+      "sha256": "4a9a7549470c647d6241024ba7e2fe0248dcd08f0c36935bb43a6a2bdf5bbb54"
     },
     {
       "path": "wsgi.py",
